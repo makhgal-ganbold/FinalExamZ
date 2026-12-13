@@ -17,16 +17,16 @@
 % % % % % % % % % % % % % % % % % %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\def\institution{СУРГУУЛИЙН НЭР}
-\def\logo{logo.png} % Leave empty if not necessary
-\def\examtitle{Улирлын шалгалт}
-\def\examdate{\the\year}
-\def\coursetitle{Хичээлийн нэр}
-\def\coursecode{INDEX555} % Leave empty if not necessary
-\def\teacher{Г.Махгал}
-\def\totaltime{90 минут}
-\def\materials{өөрийн ном, лекцийн тэмдэглэл, дэвтэр} % Leave empty if not necessary
-\def\notice{Нэмэлт анхааруулга, санамж, зөвлөмж} % Leave empty if not necessary
+\institution{СУРГУУЛИЙН НЭР}
+\logo{logo.png} % Leave empty if not necessary
+\exam{Улирлын шалгалт}
+\date{\the\year}
+\course{Хичээлийн нэр}
+\coursecode{INDEX555} % Leave empty if not necessary
+\teacher{Г.Махгал}
+\duration{90 минут}
+\permittedmaterials{өөрийн ном, лекцийн тэмдэглэл, дэвтэр} % Leave empty if not necessary
+\notice{Нэмэлт анхааруулга, санамж, зөвлөмж} % Leave empty if not necessary
 
 \usepackage{datatool,tikz,listings,amssymb}
 
@@ -60,13 +60,13 @@
 
 \DTLloaddb{names}{namelist.csv}
 \DTLforeach{names}{\StudentName=Name,\StudentID=ID,\Variant=Variant}{
-\coverpage
+\makecover
 \begin{variant}
 \attention
 \ifnum\Variant=1 \input{Variant_1.tex}\fi
 \ifnum\Variant=2 \input{Variant_2.tex}\fi
 \end{variant}
-\scratchsheet[1]
+\makescratch[1]
 }
 
 \end{document}

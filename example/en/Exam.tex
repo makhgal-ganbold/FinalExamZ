@@ -15,16 +15,16 @@
 % % % % % % % % % % % % % % % % % %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\def\institution{UNIVERSITY NAME}
-\def\logo{logo.png} % Leave empty if not necessary
-\def\examtitle{Final Exam}
-\def\examdate{\the\year}
-\def\coursetitle{Course Title}
-\def\coursecode{INDEX555} % Leave empty if not necessary
-\def\teacher{Teacher Name}
-\def\totaltime{2 hours}
-\def\materials{Permitted materials} % Leave empty if not necessary
-\def\notice{Any Notice} % Leave empty if not necessary
+\institution{UNIVERSITY NAME}
+\logo{logo.png} % Leave empty if not necessary
+\exam{Final Exam}
+\date{\the\year}
+\course{Course Title}
+\coursecode{INDEX555} % Leave empty if not necessary
+\teacher{Teacher Name}
+\duration{2 hours}
+\permittedmaterials{Permitted materials} % Leave empty if not necessary
+\notice{Any Notice} % Leave empty if not necessary
 
 \usepackage{datatool,tikz,listings,amssymb}
 
@@ -58,13 +58,13 @@
 
 \DTLloaddb{names}{namelist.csv}
 \DTLforeach{names}{\StudentName=Name,\StudentID=ID,\Variant=Variant}{
-\coverpage
+\makecover
 \begin{variant}
 \attention
 \ifnum\Variant=1 \input{Variant_1.tex}\fi
 \ifnum\Variant=2 \input{Variant_2.tex}\fi
 \end{variant}
-\scratchsheet[1]
+\makescratch[1]
 }
 
 \end{document}
