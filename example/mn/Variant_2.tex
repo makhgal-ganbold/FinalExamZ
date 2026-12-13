@@ -1,0 +1,54 @@
+
+\problem{5}
+$(X,Y)$ вектор санамсаргүй хувьсагчийн хамтын тархалтын хууль дараах хүснэгтээр өгөгдөв.
+\begin{center}
+\begin{tabular}{r|rrr}
+  & \multicolumn{3}{c}{$Y$} \\
+  $X$  & $-1$ & 0 & 1 \\
+  \hline
+  $-1$ & 0.2 & 0.2 & 0.1 \\
+  0 & 0 & 0.1 & 0.2 \\
+  1 & 0 & 0 & 0.2 \\
+\end{tabular}
+\end{center}
+$X$ ба $Y$ санамсаргүй хувьсагчид хамааралтай эсэхийг тогтоо.
+
+\answer[5]
+
+\begin{solution}
+хамааралтай
+\end{solution}
+
+\problem{5}
+Дараах кодыг ажиллуулбал ямар санамсаргүй хувьсагчийн утга үүсэх вэ?
+\begin{lstlisting}[language=python]
+import random, math
+Lambda = float( raw_input("Lambda = ") )
+print -1.0 * math.log( random.random() ) / Lambda
+\end{lstlisting}
+Мөн энд ашигласан томьёоны гаргалгааг хий.
+
+\question{3}
+$X$ ба $Y$ хамааралгүй байг. Тэгвэл $\mathbb{E}[X\cdot Y]={?}$
+
+\answer[3]
+
+\begin{solution}
+$\mathbb{E}[X]\cdot\mathbb{E}[Y]$
+\end{solution}
+
+\stest{2}
+Моод ямар төрлийн тоон үзүүлэлт вэ?
+
+\begin{choices}
+\choice[+] Төвийн
+\choice Хазайлтын
+\choice Тархалтын хэлбэрийн
+\choice Хамаарлын
+\end{choices}
+
+\ptest{3}
+Характеристик функцээс санамсаргүй хувьсагчийн тархалтын магадлалын нягтын функцийг олоход характеристик функцийн \thide{урвалтын томьёо} хэрэглэдэг.
+
+\ptest{3}
+$\mathbb{E}[X]=2$ ба $\mathbb{E}[Y]=1$ байв. Тэгвэл $\mathbb{E}[2X+Y]=\ehide{2\mathbb{E}[X]}+\mathbb{E}[Y]$.

@@ -1,0 +1,48 @@
+\documentclass[
+	11pt,
+	%solution,    % Add 'solution' option to print answers
+	%mongolian,   % Add 'mongolian' option for Mongolian language support
+]{finalexamz}
+
+% Exam Metadata
+\exam{Final Exam}
+\course{Probability and Statistics}
+\coursecode{STAT 201}
+\date{December 14, 2026}
+\duration{90 minutes}
+
+\begin{document}
+
+% Generate Cover Sheet
+\makecover
+
+% Variant 1
+\begin{variant}
+
+  \attention
+
+  % Question 1
+  \stest{5}
+  Which of the following measures is most sensitive to outliers?
+  \begin{choices}
+    \choice Median
+    \choice[correct] Mean
+    \choice Mode
+    \choice Interquartile Range
+  \end{choices}
+
+  % Question 2
+  \question{15}
+  Let $X \sim N(\mu, \sigma^2)$. Prove that $E[X] = \mu$.
+  \answer[3]
+  \begin{solution}
+    Using the definition of expectation for a continuous random variable:
+    $$E[X] = \int_{-\infty}^{\infty} x \frac{1}{\sqrt{2\pi}\sigma} e^{-\frac{(x-\mu)^2}{2\sigma^2}} \, dx = \mu$$
+  \end{solution}
+
+\end{variant}
+
+% Append 2 Scratch Sheets
+\makescratch[2]
+
+\end{document}

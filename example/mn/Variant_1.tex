@@ -1,0 +1,140 @@
+
+\stest{2}
+Эдгээрээс аль нь танд чухал вэ?
+
+\begin{choices}[vertical]
+\choice[+] Хэрэглэхэд хялбар
+\choice[+] Олон бодлого оруулахад хялбар
+\choice[+] Форматыг нь урьдчилан хэлбэржүүлсэн
+\choice Математикийн томьёо оруулахад хялбар
+\choice[+] Бодолт, хариу, түлхүүрийг хэвлэх горимтой
+\choice Бодлого, асуулт, сонгох (нэг болон олон сонголтот) ба нөхөх тестүүдийг дэмждэг
+\choice[+] Вариант бүрийн нийт оноог автоматаар олдог
+\choice Хэчнээн ч вариант үүсгэх бололцоотой
+\choice[+] Шалгуулагч нэг бүрчлэн шалгалтын материал бэлдэх
+\choice LaTeX дээр суурилсан
+\choice[+] Дурдагдаагүй бусад зүйлс
+\end{choices}
+
+%\problem{оноо}
+% Бодлого
+%\answer[3]
+%\begin{solution}
+% Бодолт
+%\end{solution}
+
+\problem{5}
+Бодлого оруулах байдлыг үүгээр харууллаа. Математикийн томьёо $x^2+y^2=1$. $$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$$ Бодлогын өгүүлбэр дунд
+\begin{center}
+\begin{tabular}{r|rrr}
+  & \multicolumn{3}{c}{$Y$} \\
+  $X$  & $-1$ & 0 & 1 \\
+  \hline
+  $-1$ & 0.2 & 0.2 & 0.1 \\
+  0 & 0 & 0.1 & 0.2 \\
+  1 & 0 & 0 & 0.2 \\
+\end{tabular}
+\end{center}
+хүснэгт оруулж байна. Харин бодлогын бодолтыг хаана бичиж өгөх вэ?
+
+\answer[0]
+
+\begin{solution}
+Бодолтыг энд бичнэ.
+\end{solution}
+
+\problem{5}
+\texttt{TikZ} ашиглан зурсан зураг оруулж байна.
+\begin{center}
+ \begin{tikzpicture}[xscale=1,yscale=5]
+  \draw[->] (-2.2,0) -- (2.2,0);
+  \draw[->] (-1.8,-0.1) -- (-1.8,0.5);
+  \draw[] plot[domain=-2:2] (\x,{1/sqrt(2*pi)*exp(-1*\x*\x/2)});
+  \draw[dashed] plot[domain=-2:2] (\x,{1/(pi*(1+\x*\x))});
+  \draw[dotted] plot[domain=-2:2] (\x,{exp(-sqrt(\x*\x))/2});
+ \end{tikzpicture}
+\end{center}
+Мөн бодолтын хэсгийн өндрийн хэмжээг удирдах боломжтой.
+
+\answer[5]
+
+\begin{solution}
+Бодолтыг энд бичнэ.
+\end{solution}
+
+\problem{5}
+Програмын эх код оруулах бололцоотой.
+\begin{lstlisting}[language=python]
+import random, math                                    # this is comment
+
+c = 2.2039
+
+while True :
+  u = random.random()
+  y = -1.0 * math.log(random.random())
+  if c * u < y * (math.exp(-1.0 * y ** 2 / 2) + y) :   # this line is extra . . . too long
+    print y
+    break
+\end{lstlisting}
+Мөн текст мөрийн дунд байрлах томьёог оруулсан байдал \lstinline|mean(1:100)| гэж харагдаж байна.
+
+\answer[3]
+
+%\question{оноо}
+% Асуулт
+%\answer{хариу}
+%\begin{solution}
+% Хариу
+%\end{solution}
+
+\question{3}
+Хариултын хэсгийн өндрийг нь өөрчлөх боломжтой юу?
+
+\answer[2]
+
+\begin{solution}
+Боломжтой.
+\end{solution}
+
+\question{3}
+Нийт оноог шалгалтын вариант нэг бүрчлэн, автоматаар олж гаргадаг уу?
+
+\answer % 1cm босоо зай авна
+
+\begin{solution}
+Тийм.
+\end{solution}
+
+%\stest{оноо}
+%\begin{choices}
+%\choice[+] зөвсонголт1
+%\choice[correct] зөвсонголт2
+%\choice сонголт3
+%\end{choices}
+
+\stest{2}
+Сонгох тест оруулах боломжтой юу?
+\begin{choices}
+\choice[+] Тийм
+\choice Үгүй
+\end{choices}
+
+\stest{1}
+Түүврийн дундаж олох функц аль вэ?
+\begin{choices}
+\choice \lstinline|average()|
+\choice[correct] \lstinline|mean()|
+\end{choices}
+
+%\ptest{оноо}
+%асуулт \ehide{томьёо} асуулт \thide{текст, олон мөр дамнахыг дэмжинэ} асуулт
+
+\ptest{3}
+Нөхөх тестийг \verb|\thide{}| ашиглан, \verb|\thide{нуусан текст}| гэж бичсэнээр \thide{нуусан текст} гэж нөхөх хэсэг нь халхлагдана.
+
+\ptest{3}
+Томьёо нөхөх тестийг \verb|\ehide{}| ашиглан,
+\begin{lstlisting}
+$\mathbb{E}[2X+Y]=\ehide{2\mathbb{E}[X]}+\mathbb{E}[Y]$
+\end{lstlisting}
+гэж бичсэнээр $\mathbb{E}[2X+Y]=\ehide{2\mathbb{E}[X]}+\mathbb{E}[Y]$ гэж нөхөх хэсэг нь халхлагдсан томьёо гарна.

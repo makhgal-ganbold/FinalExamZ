@@ -1,0 +1,463 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 
+% finalexamz - A tool for preparing exam source materials
+% finalexamz - Documentation for a LaTeX-based utility
+%
+% Developed by Makhgal Ganbold (www.galaa.net)
+% Copyright (c) 2015-2026 Makhgal Ganbold
+% License GPLv3 (www.gnu.org/copyleft/gpl.html)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt]{article}
+\usepackage{amsthm,verbatim}
+\usepackage[a4paper,margin=3cm,left=4cm]{geometry}
+\usepackage[unicode=true]{hyperref}
+
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+
+\AtEndDocument{%
+  \begin{center}
+   \vspace{\baselineskip}
+   $\ast\ast\ast$ The End -- \today\ $\ast\ast\ast$
+  \end{center}
+}
+
+\begin{document}
+
+\title{
+  {\Huge FinalExamZ} \\[2mm] \LaTeX\, Tool \& Template \\ for Preparing Exam Materials \\[2mm] \large\version \\[2mm] \normalsize \svn}
+\author{
+  MAKHGAL Ganbold\\
+  National University of Mongolia\\[2mm]
+  \texttt{makhgal@num.edu.mn} \\[2mm]
+  \www}
+\newcommand{\version}{v2.0.0 -- 2026/12/12}
+\newcommand{\www}{\url{https://www.galaa.net/}}
+\newcommand{\svn}{\url{https://github.com/makhgal-ganbold/FinalExamZ}}
+\date{April 28, 2015} % date when the class and documentation were first publicly released
+\maketitle
+
+\begin{abstract}
+FinalExamZ is a \LaTeX\ class---a suite of tools for preparing multi-variant exam materials with exam templates, problems, questions, multiple-choice tests, and fill-in-the-blank tests.
+
+\medskip\noindent
+\textbf{Keywords:} exam material preparation tool, exam material template
+\end{abstract}
+
+\tableofcontents
+
+\section{License}
+\label{license}
+
+Copying, distributing, and modifying the FinalExamZ are governed under the terms of version 1.3 or later of the LaTeX Project Public License (LPPL) (\url{http://www.latex-project.org/lppl.txt}).
+
+\section{Packages Used}
+
+FinalExamZ is based on the standard \LaTeX\ class \texttt{article}.
+
+\par The class imports the amsmath, background, enumitem, environ, fancyhdr, geometry, graphicx, ifthen, and xcolor packages, along with the normalem option of the ulem package. It also supports Mongolian and loads the babel package depending on the corresponding option. It also automatically loads the inputenc package for Mongolian.
+
+\section{Changelog}
+
+\subsection{April 28, 2015, Version 1.0.0}
+
+\begin{enumerate}
+ \item Initial release.
+\end{enumerate}
+
+\subsection{April 30, 2015, Version 1.1.0}
+
+\begin{enumerate}
+ \item Skips the ``Notification'' section for ``Print Solutions'' mode.
+ \item Added the package name to the side margin.
+ \item Adjusted word spacing in the side margin.
+\end{enumerate}
+
+\subsection{March 13, 2016, Version 1.2.0}
+
+\begin{enumerate}
+ \item Shows text answers in italics for fill-in-the-blank tests.
+ \item Shows math formula answers with underlines for fill-in-the-blank tests.
+ \item Stabilized height specification for solution and answer areas.
+ \item Added dedicated fields for student name and ID in the page header.
+ \item Simplified inserting program code.
+\end{enumerate}
+
+\subsection{March 24, 2016, Version 1.3.0}
+
+\begin{enumerate}
+ \item Converted into a \LaTeX\ class.
+ \item Allowed optional/non-essential fields to be left empty.
+ \item Fixed a bug in specifying the height of solution and answer areas.
+ \item Changed variant inclusion to use an environment.
+ \item Added dedicated commands to toggle printing the cover page and notification.
+\end{enumerate}
+
+\subsection{December 24, 2016, Version 1.4.0}
+
+\begin{enumerate}
+ \item Prevented unwanted line breaks between option labels and text in selective-choice questions.
+\end{enumerate}
+
+\subsection{December 12, 2026, Version 2.0.0}
+
+\begin{enumerate}
+ \item Added the internal \texttt{studentname} variable, enabling automated generation of individualized exam materials per examinee.
+ \item Separated the headers of problems, questions, and tests from their main content.
+ \item Added the new dedicated command for allocating writing space for problem solutions and question answers.
+ \item Added the new environment for writing the solution of problems and questions.
+ \item Prints the options for a selective-test both horizontally and vertically.
+ \item Simplified inserting program code within problem, question, and test statements.
+ \item Modified the cover page to span a full sheet.
+ \item Added new features for inserting scratch sheets and specifying the number of scratch sheets.
+ \item Prints exam variants on full sheets only.
+ \item Cleaned up the class by removing unnecessary packages and scripts.
+ \item Added the \texttt{hidecopyright} option.
+\end{enumerate}
+
+\section{Installation}
+
+To use the FinalExamZ class, copy the \texttt{finalexamz.cls} file into the folder containing your main document file, and declare the document class using \verb|\documentclass{finalexamz}|.
+
+\section{Compilation Note}
+
+You must compile your exam document at least twice to correctly count the number of exam pages per variant.
+
+\section{Configuration}
+
+\subsection{Mongolian Language Support}
+
+Invoke the class with the \texttt{mongolian} option.
+\begin{verbatim}
+\documentclass[mongolian]{finalexamz}
+\end{verbatim}
+It loads the \texttt{babel} package for Mongolian and sets the language variables in the template to Mongolian.
+
+\subsection{Class Options}
+
+The class provides the following options to specify:
+\begin{enumerate}
+ \item printing solutions
+ \item changing the font size
+ \item processing in draft mode
+ \item hiding the class name and class author credit
+\end{enumerate}
+When using multiple options at once, separate them with commas.
+
+\subsection{Printing Solutions}
+
+Invoke the class with the \texttt{solution} option.
+\begin{verbatim}
+\documentclass[solution]{finalexamz}
+\end{verbatim}
+
+\subsection{Changing Font Size}
+
+The font size supports three options in points (pt): 10, 11, and 12. For example, to set the font height to 11pt, invoke the class as \verb|\documentclass[11pt]{finalexamz}|.
+
+\subsection{Switching to Draft Mode}
+
+To process the exam document in draft mode, use the \texttt{draft} option.
+\begin{verbatim}
+\documentclass[draft]{finalexamz}
+\end{verbatim}
+
+\subsection{Hiding the Class Name and Class Author Credit}
+
+To hide the class name and class author credit displayed in the bottom-right corner of the pages, add the \texttt{hidecopyright} option to the document class configuration.
+\begin{verbatim}
+\documentclass[hidecopyright]{finalexamz}
+\end{verbatim}
+
+\subsection{Exam Details}
+\label{subsection:exam-details}
+
+Define exam details such as the institution, course, instructor name, and exam duration in the preamble of the main document file as follows:
+\begin{verbatim}
+\institution{Name of the institution}
+\logo{logo.png}
+\exam{Exam title}
+\date{Exam date}
+\course{Course title}
+\coursecode{Course code}
+\teacher{Instructor name}
+\duration{Exam duration}
+\permittedmaterials{Permitted materials}
+\notice{Notices, reminders, and instructions}
+\end{verbatim}
+
+\subsubsection{\texttt{institution} Attribute}
+
+Use this attribute to specify the name of the institution administering the exam. For example:
+\begin{verbatim}
+\institution{NATIONAL UNIVERSITY OF MONGOLIA}
+\end{verbatim}
+
+\subsubsection{\texttt{logo} Attribute}
+
+Use this to place the organization's emblem or logo on the cover of the exam material. Specify the attribute as:
+\begin{verbatim}
+\logo{file name}
+\end{verbatim}
+The file can be in any common format such as PNG, JPG, or GIF. If no logo, leave the attribute empty:
+\begin{verbatim}
+\def\logo{}
+\end{verbatim}
+
+\subsubsection{\texttt{exam} Attribute}
+
+It specifies the exam title, such as Final Exam or Midterm Exam. Set its value as:
+\begin{verbatim}
+\exam{Midterm Exam}
+\end{verbatim}
+
+\subsubsection{\texttt{date} Attribute}
+
+It specifies the exam date that is printed on the exam cover page. For example:
+\begin{verbatim}
+\date{June 10, 2015}
+\end{verbatim}
+
+\subsubsection{\texttt{course} Attribute}
+
+It specifies the course title. For example:
+\begin{verbatim}
+\course{Probability Theory}
+\end{verbatim}
+
+\subsubsection{\texttt{coursecode} Attribute}
+
+It specifies the course code. For example:
+\begin{verbatim}
+\coursecode{STAT200}
+\end{verbatim}
+You can also leave this attribute empty, in which case exam document elements related to the course code are not printed.
+
+\subsubsection{\texttt{teacher} Attribute}
+
+This attribute defines the instructor's name. For example:
+\begin{verbatim}
+\teacher{MAKHGAL Ganbold}
+\end{verbatim}
+
+\subsubsection{\texttt{duration} Attribute}
+
+This attribute indicates the exam session duration. The duration can be written in various ways, such as:
+\begin{verbatim}
+\duration{2 hours}
+\end{verbatim}
+or
+\begin{verbatim}
+\duration{120 minutes}
+\end{verbatim}
+
+\subsubsection{\texttt{permittedmaterials} Attribute}
+
+Specifies the materials allowed during the exam session. For example:
+\begin{verbatim}
+\permittedmaterials{Probability distribution tables, formula handbook}
+\end{verbatim}
+or
+\begin{verbatim}
+\permittedmaterials{}
+\end{verbatim}
+
+\subsubsection{\texttt{notice} Attribute}
+
+Enter notices for examinees through this attribute. For example:
+\begin{verbatim}
+\notice{Using any electronic devices such as mobile phones, tablets,
+computers, or smartwatches, cheating, or any behavior that
+disturbs others is prohibited.}
+\end{verbatim}
+If unnecessary, leave it empty; the corresponding field will be omitted automatically.
+
+\section{Template and Auxiliary Tools}
+
+FinalExamZ provides a single main template; terms for modifying and copying the template design are described in Section~\ref{license}.
+
+\par The paper size is A4; margins (top, right, bottom, left) are 2.5~cm, 2~cm, 2.5~cm, and 3~cm, and built-in font size options are 10pt, 11pt, and 12pt. The height of blank areas for writing solutions and answers is measured in centimeters.
+
+\par Personal details such as the examinee’s name and ID appear in the header of the exam pages. The class provides internal variables for automatically printing such details for multiple individual examinees. See Section~\ref{subsection:exam-per-students} for detailed instructions.
+
+\par The page number and the total number of pages in each exam variant are printed in the exam page footer.
+
+\par This class automatically computes the total score for each exam variant and prints it at the end of the corresponding variant.
+
+\subsection{Cover Page}
+
+To include a cover page in your exam document, use the \verb|\makecover| command. The cover page includes the institution logo, institution name, exam title and date, course title and code, instructor name, and examinee name and ID. See Section~\ref{subsection:exam-details} for how to enter this information.
+
+\subsection{Scratch Sheet}
+
+To insert scratch sheets in the exam material, use the \verb|\makescratch| command. If multiple scratch sheets are needed, specify the number of sheets such as \verb|\makescratch[2]|. Passing \verb|0| produces no scratch sheet.
+
+\subsection{Notification}
+
+The \verb|\attention| command prints a notification block containing exam details such as exam duration, permitted materials and tools, and notices. See Section~\ref{subsection:exam-details} for how to enter permitted materials and notices.
+
+\subsection{Preparing Exam Materials for Each Examinee}
+\label{subsection:exam-per-students}
+
+The class can automatically print examinee details such as name, ID, and exam variant on exam pages when these are provided. This functionality is handled through three built-in variables: \verb|\StudentName|, \verb|\StudentID|, and \verb|\Variant|.
+
+\begin{example}[Preparing Exam Materials for Each Examinee]
+Suppose examinee names, IDs, and exam variants are written in CSV format as:
+\begin{verbatim}
+"Name","ID","Variant"
+"Naraa","26B1NUM0000",1
+"Saraa","26B1NUM9999",2
+\end{verbatim}
+and saved to the file \texttt{namelist.csv}. You can load the data using the \verb|\DTLloaddb| command from the \texttt{datatool} package, and iterate over each row of the dataset with \verb|\DTLforeach| to generate individualized exam materials for each examinee:
+\begin{verbatim}
+\begin{document}
+\DTLloaddb{names}{namelist.csv}
+\DTLforeach{names}{\StudentName=Name,\StudentID=ID,\Variant=Variant}{
+  \makecover
+  \begin{variant}
+    \attention
+    \ifnum\Variant=1 \input{Variant_1.tex}\fi
+    \ifnum\Variant=2 \input{Variant_2.tex}\fi
+  \end{variant}
+  \makescratch[1]
+}
+\end{document}
+\end{verbatim}
+This example assumes the exam has two variants, with their problems saved in \texttt{Variant\_1.tex} and \texttt{Variant\_2.tex}, respectively.
+\end{example}
+
+\section{Core Tools}
+\label{tools}
+
+\subsection{Overview}
+
+FinalExamZ provides four core commands for inserting:
+\begin{itemize}
+ \item problems
+ \item questions
+ \item multiple-choice tests
+ \item fill-in-the-blank tests
+\end{itemize}
+These are:
+\begin{itemize}
+ \item \verb|\problem{points}|
+ \item \verb|\question{points}|
+ \item \verb|\stest{points}|
+ \item \verb|\ptest{points}|
+\end{itemize}
+Each command prints the header for a problem, question, or test, followed by its statement. In addition, it provides dedicated commands and environments for allocating space for solutions and answers, adding choices, and entering or concealing fill-in-the-blank answers.
+
+\subsubsection{Points} Points are a required numeric argument. Each problem, question, and test displays its points, and the total score is printed automatically at the end of the exam material.
+
+\subsubsection{Height of The Answer Area} The size of the blank space for solutions and answers is set by its height using the \verb|\answer| command, which inserts 1~cm of vertical space by default. To specify a different height, pass a numeric value in centimeters as an optional argument; for example, \verb|\answer[5]| inserts 5~cm of vertical space.
+
+\subsubsection{Inserting Program Code} It is possible to insert program code anywhere except inside fill-in-the-blank answers.
+
+\subsection{Problems}
+
+A problem has four parts: problem header, problem statement, blank space for the answer, and solution. It prints the problem header with the \verb|\problem{points}| command. After the header, write the problem statement. Next, insert blank space for solutions using \verb|\answer[height]|, where height is measured in centimeters. Finally, if a solution is available, write it inside the \verb|solution| environment.
+
+\begin{example}[Inserting a Problem]
+Below is a script for inserting a 5-point probability theory problem along with its solution and 6~cm of blank space for writing the answer.
+\begin{verbatim}
+\problem{5}
+
+The joint distribution of the random vector $(X,Y)$ is given by the following table.
+\begin{center}
+  \begin{tabular}{r|rrr}
+    & \multicolumn{3}{c}{$Y$} \
+    $X$  & $-1$ & 0 & 1 \
+    \hline
+    $-1$ & 0.2 & 0.2 & 0.1 \
+    0 & 0 & 0.1 & 0.2 \
+    1 & 0 & 0 & 0.2 \
+  \end{tabular}
+\end{center}
+Determine whether the random variables $X$ and $Y$ are dependent.
+
+\answer[6]
+
+\begin{solution}
+Since
+$$P(X=-1,Y=-1)=0.2\neq 0.5\cdot 0.2=P(X=-1)\cdot P(Y=-1),$$
+$X$ and $Y$ are dependent.
+\end{solution}
+\end{verbatim}
+\end{example}
+
+\subsection{Questions}
+
+A question has four parts: question header, question statement, blank space for the examinee's answer, and the original answer. It prints the question header with the \verb|\question{points}| command. After the header, write the question statement. Next, insert blank space for the examinee’s answer using \verb|\answer[height]|, where height is measured in centimeters. Finally, if an answer is available, write it inside the \verb|solution| environment.
+
+\begin{example}[Inserting a Question]
+
+Below is a script for inserting a 3-point question with a plot drawn by using the TikZ package.
+\begin{verbatim}
+\question{3}
+
+Density plots of three different distributions are given.
+\begin{center}
+\begin{tikzpicture}[xscale=1,yscale=5]
+  \draw[->] (-2.2,0) – (2.2,0);
+  \draw[->] (-1.8,-0.1) – (-1.8,0.5);
+  \draw[] plot[domain=-2:2] (\x,{1/sqrt(2pi)exp(-1\x\x/2)});
+  \draw[dashed] plot[domain=-2:2] (\x,{1/(pi*(1+\x*\x))});
+  \draw[dotted] plot[domain=-2:2] (\x,{exp(-sqrt(\x*\x))/2});
+\end{tikzpicture}
+\end{center}
+Which of these distributions has greater excess kurtosis?
+
+\answer[2]
+
+\begin{solution}
+The distribution corresponding to the dotted curve has greater excess
+kurtosis than the others because its peak is sharper, and excess
+kurtosis increases as the peak becomes sharper.
+\end{solution}
+\end{verbatim}
+\end{example}
+
+\subsection{Choice Tests}
+
+A choice test consists of three parts: the test item header, the question statement, and the choices. It prints the header with the \verb|\stest{points}| command. After the header, write the question statement. Finally, write the choices inside the \verb|choices| environment, starting each option with \verb|\choice|. Distinguish correct choices from incorrect ones using \verb|\choice[+]| or \verb|\choice[correct]| (using any label other than \verb|incorrect|).
+
+To print the choices vertically, pass the \verb|vertical| parameter to the \verb|choices| environment as \verb|\begin{choices}[vertical]|.
+
+\begin{example}[Inserting a Multiple-Choice Test]
+Below is a script for inserting a 2-point single-choice question with four options and one correct answer.
+\begin{verbatim}
+\stest{2}
+What type of numerical summary measure is the mode?
+\begin{choices}
+  \choice[+] Central tendency
+  \choice Dispersion
+  \choice Distribution shape
+  \choice Association
+\end{choices}
+\end{verbatim}
+\end{example}
+
+\subsection{Fill-in-the-Blank Tests}
+
+A fill-in-the-blank test consists of two parts: the header and a statement containing the missing term(s) to fill in. The test header is printed with \verb|\ptest{points}|, and is followed by the statement containing the item(s) to fill in. Use dedicated commands for the items to fill in: \verb|\thide{}| for plain text and \verb|\ehide{}| for mathematical expressions.
+
+\begin{example}[Inserting a Fill-in-the-Blank Test]
+Fill-in-the-blank test for text
+\begin{verbatim}
+\ptest{3}
+To find the probability distribution of a random variable 
+from its characteristic function, the \thide{inversion formula} is used.
+\end{verbatim}
+Fill-in-the-blank test for math formulas
+\begin{verbatim}
+\ptest{3}
+Let $\mathbb{E}[X]=2$ and $\mathbb{E}[Y]=1$.
+Then $\mathbb{E}[2X+Y]=\ehide{2\mathbb{E}[X]}+\mathbb{E}[Y]$.
+\end{verbatim}
+\end{example}
+
+The \verb|\thide{}| command can also hide text spanning multiple lines.
+
+\end{document}
