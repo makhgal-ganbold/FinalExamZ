@@ -4,7 +4,7 @@
 % finalexamz - Documentation for a LaTeX-based utility
 %
 % Developed by Makhgal Ganbold (www.galaa.net)
-% Copyright (c) 2015-2026 Makhgal Ganbold
+% Copyright (c) 2015-2027 Makhgal Ganbold
 % License GPLv3 (www.gnu.org/copyleft/gpl.html)
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -33,7 +33,7 @@
   National University of Mongolia\\[2mm]
   \texttt{makhgal@num.edu.mn} \\[2mm]
   \www}
-\newcommand{\version}{v2.0.0 -- 2026/12/12}
+\newcommand{\version}{v2.0.1 -- 2027/1/1}
 \newcommand{\www}{\url{https://www.galaa.net/}}
 \newcommand{\svn}{\url{https://github.com/makhgal-ganbold/FinalExamZ}}
 \date{April 28, 2015} % date when the class and documentation were first publicly released
@@ -115,6 +115,13 @@ FinalExamZ is based on the standard \LaTeX\ class \texttt{article}.
  \item Prints exam variants on full sheets only.
  \item Cleaned up the class by removing unnecessary packages and scripts.
  \item Added the \texttt{hidecopyright} option.
+\end{enumerate}
+
+\subsection{January 1, 2027, Version 2.0.1}
+
+\begin{enumerate}
+ \item Prevented solution mode from conflicting with per-student exam generation.
+ \item Eliminated duplicate labels used to track each exam variant's page count.
 \end{enumerate}
 
 \section{Installation}
@@ -301,7 +308,7 @@ The \verb|\attention| command prints a notification block containing exam detail
 \subsection{Preparing Exam Materials for Each Examinee}
 \label{subsection:exam-per-students}
 
-The class can automatically print examinee details such as name, ID, and exam variant on exam pages when these are provided. This functionality is handled through three built-in variables: \verb|\StudentName|, \verb|\StudentID|, and \verb|\Variant|.
+The class can automatically print examinee details such as name, ID, and exam variant on exam pages when these are provided. This functionality is handled through three built-in variables: \verb|\StudentName|, \verb|\StudentID|, and \verb|\Variant|. The \verb|\Variant| variable supports a positive integer number only.
 
 \begin{example}[Preparing Exam Materials for Each Examinee]
 Suppose examinee names, IDs, and exam variants are written in CSV format as:
@@ -318,8 +325,7 @@ and saved to the file \texttt{namelist.csv}. You can load the data using the \ve
   \makecover
   \begin{variant}
     \attention
-    \ifnum\Variant=1 \input{Variant_1.tex}\fi
-    \ifnum\Variant=2 \input{Variant_2.tex}\fi
+    \input{Variant_\Variant.tex}
   \end{variant}
   \makescratch[1]
 }

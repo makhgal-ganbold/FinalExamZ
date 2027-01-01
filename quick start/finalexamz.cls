@@ -2,16 +2,16 @@
 %
 % finalexamz - LaTeX Template & Tool for Exam Preparation
 %
-% Version 2.0.0
+% Version 2.0.1
 %
 % Developed by Makhgal Ganbold (www.galaa.net)
-% Copyright (c) 2015-2026 Makhgal Ganbold
+% Copyright (c) 2015-2027 Makhgal Ganbold
 % License: LATEX Project Public License (LPPL) (http://www.latex-project.org/lppl.txt)
 % Project home page: https://github.com/makhgal-ganbold/FinalExamZ
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\ProvidesClass{finalexamz}[2026/12/14 FinalExamZ -- LaTeX class for Exam Preparation - Version 2.0.0]
+\ProvidesClass{finalexamz}[2027/01/01 FinalExamZ -- LaTeX class for Exam Preparation - Version 2.0.1]
 \NeedsTeXFormat{LaTeX2e}
 
 %% Base class options
@@ -205,7 +205,8 @@
   }
 \fi
 \lfoot{}
-\cfoot{\footnotesize{\@page\ $\dfrac{\thepage}{\pageref{finalpage\Alph{variant}}}$ $\ast$ \@coursetitle\ \ifthenelse{\equal{\@coursecode}{}}{}{(\@coursecode)\ }$\ast$ \@variant\ \arabic{variant}}}
+\def\@currentfinalpagelabel{finalpageA-1}
+\cfoot{\footnotesize{\@page\ $\dfrac{\thepage}{\pageref{\@currentfinalpagelabel}}$ $\ast$ \@coursetitle\ \ifthenelse{\equal{\@coursecode}{}}{}{(\@coursecode)\ }$\ast$ \@variant\ \arabic{variant}}}
 \rfoot{}
 
 \renewcommand{\headrulewidth}{0pt} %Do not print a rule below the header
@@ -325,30 +326,51 @@ $\,$
 
 \newcounter{number}
 \newcounter{totalpoint}
+\newcounter{variantinstance}
+\newif\if@skipvariant
 
-\newenvironment{variant}{%
-  \cleardoublepage%
-  \pagestyle{fancy}%
-  \setcounter{page}{1}%
-  \ifdefined\Variant%
-    \setcounter{variant}{\Variant}%
-  \else%
-    \addtocounter{variant}{1}%
+\NewEnviron{variant}{%
+  \@skipvariantfalse%
+  \ifdefined\@printsolution%
+    \ifdefined\Variant%
+      \edef\@curvariant{\Variant}%
+      \ifx\@curvariant\@empty\else%
+        \@ifundefined{fz@seen@\@curvariant}{%
+          \expandafter\xdef\csname fz@seen@\@curvariant\endcsname{1}%
+        }{%
+          \@skipvarianttrue%
+        }%
+      \fi%
+    \fi%
   \fi%
-  \setcounter{number}{1}%
-  \setcounter{totalpoint}{0}%
-}{%
-  \paragraph{} \hfill \@totalscore\ \arabic{totalpoint}%
-  \begin{center}%
-    $\ast\ast\ast$ \textit{\@theendofexamination}\ $\ast\ast\ast$%
-    \label{finalpage\Alph{variant}}%
-  \end{center}%
-  \ifodd\value{page}%
-    \blankpage%
+  \if@skipvariant%
+    % previously processed
   \else%
-    \clearpage%
+    \stepcounter{variantinstance}%
+    \cleardoublepage%
+    \pagestyle{fancy}%
+    \setcounter{page}{1}%
+    \ifdefined\Variant%
+      \setcounter{variant}{\Variant}%
+    \else%
+      \addtocounter{variant}{1}%
+    \fi%
+    \xdef\@currentfinalpagelabel{finalpage\arabic{variant}-\thevariantinstance}%
+    \setcounter{number}{1}%
+    \setcounter{totalpoint}{0}%
+    \BODY%
+    \paragraph{} \hfill \@totalscore\ \arabic{totalpoint}%
+    \begin{center}%
+      $\ast\ast\ast$ \textit{\@theendofexamination}\ $\ast\ast\ast$%
+      \label{\@currentfinalpagelabel}%
+    \end{center}%
+    \ifodd\value{page}%
+      \blankpage%
+    \else%
+      \clearpage%
+    \fi%
+    \pagestyle{empty}%
   \fi%
-  \pagestyle{empty}%
 }
 
 % Non-breakable vertical space

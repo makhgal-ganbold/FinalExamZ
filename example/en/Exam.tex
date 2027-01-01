@@ -57,14 +57,20 @@
 \begin{document}
 
 \DTLloaddb{names}{namelist.csv}
-\DTLforeach{names}{\StudentName=Name,\StudentID=ID,\Variant=Variant}{
-\makecover
-\begin{variant}
-\attention
-\ifnum\Variant=1 \input{Variant_1.tex}\fi
-\ifnum\Variant=2 \input{Variant_2.tex}\fi
-\end{variant}
-\makescratch[1]
+\DTLforeach{names}{\StudentName=Name,\StudentID=ID,\Variant=Variant}{%
+  \DTLifint{\Variant}{%
+    \ifnum\Variant>0\relax
+      \IfFileExists{Variant_\Variant.tex}{%
+        \begin{variant}
+          \input{Variant_\Variant.tex}
+        \end{variant}%
+      }{%
+        % skips if "Variant_\Variant.tex" does not exists
+      }%
+    \fi
+  }{%
+    % skips non-integer values for Variant
+  }%
 }
 
 \end{document}
